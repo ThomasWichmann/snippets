@@ -13,7 +13,7 @@
   vars:
     pkgs:
       - azure-cli
-      - ddev # for local PHP development with docker
+      #- ddev # for local PHP development with docker
       - docker-compose
       - rsync
       - git
@@ -73,10 +73,10 @@
 
     custom_repos:
       - name: sury-php
-        uris: https://sury.org
+        uris: https://packages.sury.org/php/
         suites: "{{ ansible_distribution_release }}"
         components: [main]
-        signed_by: https://sury.orgapt.gpg
+        signed_by: https://packages.sury.org/php/apt.gpg
 
       - name: ddev
         uris: https://pkg.ddev.com/apt/
@@ -107,35 +107,23 @@
 #  - name: First instal additional key package
 #    package: name=fasttrack-archive-keyring state=present  
 
-  - name: Add an apt signing key 
-    # for proxy add: --proxy http://proxy_domain:port 
-    apt_key:
-     url: "{{ item }}"
-     state: present
-    loop:
-     - https://packages.microsoft.com/keys/microsoft.asc
-     - https://get.opentofu.org/opentofu.gpg
-     - https://packages.opentofu.org/opentofu/tofu/gpgkey
-     - https://pkg.ddev.com/apt/gpg.key
-     - https://dl.yarnpkg.com/debian/pubkey.gpg
 
-  - name: Add custom repository
-    apt_repository:
-      repo: "{{ item }}"
+  - name: Add third-party APT repositories and signing keys
+    ansible.builtin.deb822_repository:
+      name: "{{ item.name }}"
+      types: [deb]
+      uris: "{{ item.uris }}"
+      suites: "{{ item.suites }}"
+      components: "{{ item.components }}"
+      signed_by: "{{ item.signed_by }}"
       state: present
-    loop:
-       - "deb https://fasttrack.debian.net/debian-fasttrack/ trixie-fasttrack main contrib"
-       - "deb https://fasttrack.debian.net/debian-fasttrack/ trixie-backports-staging main contrib"
-       - "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli trixie main"
-       - "deb https://packages.opentofu.org/opentofu/tofu/any/ any main"
-       - "deb-src https://packages.opentofu.org/opentofu/tofu/any/ any main"
-       - "deb http://deb.debian.org/debian bullseye main"
-       - "deb-src http://deb.debian.org/debian bullseye main"
-       - "deb https://pkg.ddev.com/apt/ * *"
-       - "deb https://dl.yarnpkg.com/debian/ stable main"
+    loop: "{{ custom_repos | default([]) }}"
 
   - name: install packages for development
-    package: name={{ pkgs }} state=present  
+    ansible.builtin.apt:
+      name: "{{ pkgs }}"
+      state: present
+      update_cache: true
 
   # - name: Install additional python modules
   #   pip:
