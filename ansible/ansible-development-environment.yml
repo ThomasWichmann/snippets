@@ -23,17 +23,17 @@
       - imagemagick
       - subversion
       - curl
-      - php8.2
-      - php8.2-curl
-      - php8.2-gd
-      - php8.2-intl
-      - php8.2-mbstring
-      - php8.2-xml
-      - php8.2-redis
-      - php8.2-sqlite3
-      - php8.2-pdo-sqlite
-      - php8.2-zip
-      - php8.2-soap
+      - php8.3
+      - php8.3-curl
+      - php8.3-gd
+      - php8.3-intl
+      - php8.3-mbstring
+      - php8.3-xml
+      - php8.3-redis
+      - php8.3-sqlite3
+      - php8.3-pdo-sqlite
+      - php8.3-zip
+      - php8.3-soap
       - composer # for php
       - openjdk-11-jdk
       - openjdk-11-source
