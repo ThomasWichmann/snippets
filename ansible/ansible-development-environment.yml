@@ -35,32 +35,30 @@
       - php8.3-zip
       - php8.3-soap
       - composer # for php
-      - openjdk-11-jdk
-      - openjdk-11-source
-      - openjdk-17-jdk
-      - openjdk-17-source
+      - temurin-11-jdk
+      - temurin-17-jdk
       - gradle
       - kcachegrind # for xdebug profiling php applications
       - maven
       - pwgen # for generating random passwords
       - pandoc # for converting documents, for example MD to ODT
-      - texlive-latex-recommended # helper packages for pandoc 
-      - texlive-latex-extra # helper packages for pandoc 
+      - texlive-latex-recommended # helper packages for pandoc
+      - texlive-latex-extra # helper packages for pandoc
       - poedit # for editing gettext translations
-      - libfuse2 # required by Jetbrains Toolbox App 
+      - libfuse2t64 # required by Jetbrains Toolbox App
       - libimage-exiftool-perl # also installs exiftool CLI tool
       - libxml2-utils # xmllint
       - pipenv
-      - python-jinja2 # for ansible templating
+      - python3-jinja2 # for ansible templating
       - python3-pip # for python modules
       - python3-venv # for using Python Venv
       - libcanberra-gtk-module # for Netbeans 12
       - libcanberra-gtk3-module # for Netbeans 12
       - emacs
       - net-tools # for netstat etc
-      - rdesktop # for remote access to Windows 
+      - rdesktop # for remote access to Windows
       - ffmpeg # for video processing tools
-      - snapd # for futher snaps
+      - snapd # for further snaps
       - clamav # antivirus tool
       - default-mysql-client
       - diffuse # visual diff tool
@@ -68,10 +66,7 @@
       - filezilla
       - qpdf # for checking PDF form fields
       - recode
-      - fasttrack-archive-keyring
-      #- virtualbox # dependency issue on bullseye
-      - tnef # Microsoft Outlook email attachments using a proprietary format.
-      #- helm
+      - tnef # Microsoft Outlook email attachments using a proprietary format
       - tofu
       - yarn
       - yamllint
