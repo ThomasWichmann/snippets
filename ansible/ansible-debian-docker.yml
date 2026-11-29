@@ -47,7 +47,7 @@
         state: present
         filename: docker
       loop:
-        - "deb https://download.docker.com/linux/debian bookworm stable"
+        - "deb https://download.docker.com/linux/debian trixie stable"
         
     # For now we prefere to install docker from standard debian repo
     # - name: install packages

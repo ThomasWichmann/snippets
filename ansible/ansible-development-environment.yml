@@ -98,9 +98,9 @@
       repo: "{{ item }}"
       state: present
     loop:
-       - "deb https://fasttrack.debian.net/debian-fasttrack/ bookworm-fasttrack main contrib"
-       - "deb https://fasttrack.debian.net/debian-fasttrack/ bookworm-backports-staging main contrib"
-       - "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli bookworm main"
+       - "deb https://fasttrack.debian.net/debian-fasttrack/ trixie-fasttrack main contrib"
+       - "deb https://fasttrack.debian.net/debian-fasttrack/ trixie-backports-staging main contrib"
+       - "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli trixie main"
        - "deb https://packages.opentofu.org/opentofu/tofu/any/ any main"
        - "deb-src https://packages.opentofu.org/opentofu/tofu/any/ any main"
        - "deb http://deb.debian.org/debian bullseye main"

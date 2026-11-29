@@ -35,8 +35,8 @@
        state: present
      loop:
         - "deb [arch=amd64] https://packages.microsoft.com/repos/ms-teams stable main"
-        - "deb https://apt.releases.hashicorp.com bookworm main" # terraform
-        - "deb [arch=amd64] https://packages.microsoft.com/debian/12/prod bookworm main"
+        - "deb https://apt.releases.hashicorp.com trixie main" # terraform
+        - "deb [arch=amd64] https://packages.microsoft.com/debian/12/prod trixie main"
         
    - name: install
      package:
