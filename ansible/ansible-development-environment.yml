@@ -102,11 +102,10 @@
       components: [main]
       signed_by: https://packages.adoptium.net/artifactory/api/gpg/key/public
 
-
   tasks:
   
-  - name: First instal additional key package
-    package: name=fasttrack-archive-keyring state=present  
+#  - name: First instal additional key package
+#    package: name=fasttrack-archive-keyring state=present  
 
   - name: Add an apt signing key 
     # for proxy add: --proxy http://proxy_domain:port 
@@ -158,14 +157,14 @@
       # In case of Azure AKS for AAD enabled cluster you better install with
       # sudo az aks install-cli 
       # to not get errors like: 
-      - kubelogin 
+      #- kubelogin 
 
   - name: Install eclipse IDE
     ansible.builtin.command: snap install eclipse --classic # requires classic confinement
 
-  - name: Install kubelogin with the Azure "az" CLI command
-    ansible.builtin.command: az aks install-cli 
-    tags:
-      - kubelogin
+  #- name: Install kubelogin with the Azure "az" CLI command
+  #  ansible.builtin.command: az aks install-cli 
+  #  tags:
+  #    - kubelogin
 
 ...
