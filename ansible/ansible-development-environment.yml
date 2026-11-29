@@ -13,7 +13,7 @@
   vars:
     pkgs:
       - azure-cli
-      #- ddev # for local PHP development with docker
+      - ddev # for local PHP development with docker
       - docker-compose
       - rsync
       - git
@@ -52,8 +52,8 @@
       - python3-jinja2 # for ansible templating
       - python3-pip # for python modules
       - python3-venv # for using Python Venv
-      - libcanberra-gtk-module # for Netbeans 12
-      - libcanberra-gtk3-module # for Netbeans 12
+      #- libcanberra-gtk-module # for Netbeans 12
+      #- libcanberra-gtk3-module # for Netbeans 12
       - emacs
       - net-tools # for netstat etc
       - rdesktop # for remote access to Windows
@@ -82,25 +82,28 @@
         uris: https://pkg.ddev.com/apt/
         suites: "*"
         components: ["*"]
-        signed_by: https://ddev.com
+        signed_by: https://pkg.ddev.com/apt/gpg.key
 
       - name: opentofu
         uris: https://packages.opentofu.org/opentofu/tofu/any/
         suites: any
         components: [main]
-        signed_by: https://opentofu.org
+        signed_by: https://packages.opentofu.org/opentofu/tofu/gpgkey
 
       - name: yarn
         uris: https://dl.yarnpkg.com/debian/
         suites: stable
         components: [main]
-        signed_by: https://yarnpkg.com
+        signed_by: https://dl.yarnpkg.com/debian/pubkey.gpg
 
       - name: adoptium
         uris: https://packages.adoptium.net/artifactory/deb
         suites: "{{ ansible_distribution_release }}"
         components: [main]
         signed_by: https://packages.adoptium.net/artifactory/api/gpg/key/public
+
+
+
 
   tasks:
   
