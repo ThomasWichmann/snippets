@@ -12,7 +12,6 @@
   
   vars:
     pkgs:
-      - azure-cli
       - ddev # for local PHP development with docker
       - docker-compose
       - docker.io
@@ -111,6 +110,13 @@
         components: [main]
         signed_by: https://packages.adoptium.net/artifactory/api/gpg/key/public
 
+      # Microsoft publishes no trixie suite.
+      - name: azure-cli
+        uris: https://packages.microsoft.com/repos/azure-cli/
+        suites: bookworm
+        components: [main]
+        signed_by: https://packages.microsoft.com/keys/microsoft.asc
+
 
   tasks:
   
@@ -135,16 +141,18 @@
       state: present
       update_cache: true
 
+  # state latest replaces an installed Debian azure-cli of the same name
+  - name: install Azure CLI from Microsoft repository
+    ansible.builtin.apt:
+      name: azure-cli
+      state: latest
+
   # - name: Install additional python modules
   #   pip:
   #      name: "{{ item }}"
   #   loop:
   #     - ansible-lint # lint playbooks
-  #   environment:
-  #     # In case of behing proxy environments pip requires proxy settings in 
-  #     # capitalized variables. 
-  #     #HTTP_PROXY: http://proxy.example.domain:8080
-  #     #HTTPS_PROXY: http://proxy.example.domain:8080
+
 
   - name: install snaps for development
     community.general.snap: 
