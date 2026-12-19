@@ -35,6 +35,7 @@
       - php8.3-pdo-sqlite
       - php8.3-zip
       - php8.3-soap
+      - powershell
       - composer # for php
       - temurin-11-jdk
       - temurin-17-jdk
@@ -117,6 +118,11 @@
         components: [main]
         signed_by: https://packages.microsoft.com/keys/microsoft.asc
 
+      - name: powershell
+        uris: https://packages.microsoft.com/debian/13/prod/
+        suites: trixie
+        components: [main]
+        signed_by: https://packages.microsoft.com/keys/microsoft-2025.asc
 
   tasks:
   

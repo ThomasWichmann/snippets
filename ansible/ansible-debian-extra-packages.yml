@@ -42,7 +42,6 @@
        state: present
      loop:
        - teams
-       - powershell
        - code # Visual Studio Code
        - dotnet-sdk-6.0
        - dotnet-runtime-6.0
