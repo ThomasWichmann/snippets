@@ -12,6 +12,7 @@
   
   vars:
     pkgs:
+      - claude-code
       - ddev # for local PHP development with docker
       - docker-compose
       - docker.io
@@ -123,6 +124,12 @@
         suites: trixie
         components: [main]
         signed_by: https://packages.microsoft.com/keys/microsoft-2025.asc
+
+      - name: claude-code
+        uris: https://downloads.claude.ai/claude-code/apt/stable
+        suites: stable
+        components: [main]
+        signed_by: https://downloads.claude.ai/keys/claude-code.asc
 
   tasks:
   
