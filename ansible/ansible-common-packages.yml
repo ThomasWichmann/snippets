@@ -47,4 +47,10 @@
       name: slack-desktop
       state: present      
 
+  - name: install extra snaps
+    community.general.snap: 
+       name: "{{ item }}"
+    loop:
+      - hugo # to get newer version of the Hugo CMS than what the debian standard repository supports
+
 ...
