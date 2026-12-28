@@ -33,13 +33,6 @@
        - "deb https://deb.nodesource.com/node_14.x {{ distribution }} main"
        - "deb-src https://deb.nodesource.com/node_14.x {{ distribution }} main"
            
-    - name: install nodejs packages
-      package:
-         name: "{{ item }}"
-         state: latest
-         force: yes
-      loop:
-       - nodejs
   
     - name: install system dependencies for Cypress
       package:
@@ -47,7 +40,6 @@
          state: latest
          force: yes
       loop:
-       - nodejs
        - libgtk2.0-0 
        - libgtk-3-0 
        - libgbm-dev 
