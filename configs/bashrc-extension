@@ -32,8 +32,8 @@ alias netstatportprocess='netstat -nlp | grep '
 alias update-java-alternatives-list='sudo update-java-alternatives -l'
 
 # Set java version
-alias update-java-alternatives-set-java-11='sudo update-java-alternatives -s java-1.11.0-openjdk-amd64'
-alias update-java-alternatives-set-java-17='sudo update-java-alternatives -s java-1.17.0-openjdk-amd64'
+alias update-java-alternatives-set-java-11='sudo update-java-alternatives -s temurin-11-jdk-amd64'
+alias update-java-alternatives-set-java-17='sudo update-java-alternatives -s temurin-17-jdk-amd64'
 
 # Nodejs update dependencies in package.json
 alias npx-check-updates='npx npm-check-updates -u'
