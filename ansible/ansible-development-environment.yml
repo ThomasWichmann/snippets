@@ -22,6 +22,7 @@
       - git-cola
       - gtimelog # time tracking
       - imagemagick
+      - lftp # powerfull CLI FTP tool
       - nodejs
       - subversion
       - curl
